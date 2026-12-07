@@ -90,7 +90,7 @@ CodeX/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/CodeX.git
+git clone https://github.com/sawwqib2/CodeX.git
 cd CodeX
 ```
 
@@ -102,7 +102,7 @@ python -m venv .venv
 
 # Activate virtual environment
 
-- Powershell
+- Powershell:
 .venv\Scripts\Activate.ps1
 
 - CMD:
@@ -154,7 +154,3 @@ This project is licensed under the MIT License - feel free to use, modify, and d
 If you like CodeX, consider giving this repository a star on GitHub!
 
 ---
-
-## 👀 Views
-
-![Visits](https://count.getloli.com/@codexcodeeditor?theme=random&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto)

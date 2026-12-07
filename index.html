@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="CodeX is a modern AI-powered desktop code editor.">
+<title>CodeX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="https://res.cloudinary.com/datfjlguq/image/upload/v1794769333/jsdqyaxm5qso9eggibzz.ico">
+
+<style>
+:root {
+  --bg: #08090b;
+  --card: #111318;
+  --line: #24262c;
+  --text: #f5f5f5;
+  --muted: #9296a0;
+  --accent: #b8ff63;
+  --font: Inter, sans-serif;
+  --mono: "DM Mono", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .15;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* NAVBAR */
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #08090be8;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.logo img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 19px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.primary {
+  background: var(--accent);
+  color: #10130b;
+  border-color: var(--accent);
+}
+
+.primary:hover {
+  background: #d1ff9d;
+}
+
+.secondary {
+  background: #ffffff08;
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  padding: 120px 20px 80px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 400px;
+  background: #aaff5515;
+  filter: blur(150px);
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #b8ff6335;
+  background: #b8ff630c;
+  color: var(--accent);
+  border-radius: 30px;
+  padding: 9px 14px;
+  font: 11px var(--mono);
+  letter-spacing: 1px;
+}
+
+.tag span {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 94px);
+  letter-spacing: -6px;
+  line-height: 1;
+  font-weight: 800;
+  margin: 30px 0 22px;
+}
+
+.gradient {
+  background: linear-gradient(100deg, white, #c9ff91, #9de44e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 32px 0 20px;
+  flex-wrap: wrap;
+}
+
+.caption {
+  color: #777d87;
+  font: 11px var(--mono);
+}
+
+/* APP PREVIEW */
+
+.preview {
+  max-width: 1050px;
+  margin: 65px auto 0;
+  padding: 9px;
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff12, #ffffff03);
+  box-shadow: 0 30px 100px #000a;
+}
+
+.window-bar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+}
+
+.circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.red { background: #ff625c; }
+.yellow { background: #ffbd44; }
+.green { background: #42c95e; }
+
+.window-name {
+  margin: auto;
+  color: #777;
+  font: 10px var(--mono);
+  transform: translateX(-18px);
+}
+
+.preview img {
+  width: 100%;
+  display: block;
+  border-radius: 9px;
+  border: 1px solid #ffffff15;
+}
+
+/* GENERAL SECTIONS */
+
+section.content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 100px 25px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.kicker {
+  color: var(--accent);
+  font: 11px var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 5vw, 53px);
+  letter-spacing: -2.5px;
+  margin: 16px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 580px;
+  margin: auto;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* FEATURES */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.feature {
+  padding: 27px;
+  min-height: 205px;
+  background: linear-gradient(145deg, #15181e, #0d0f12);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  border-color: #b8ff6370;
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #b8ff6312;
+  border: 1px solid #b8ff6330;
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.feature h3 {
+  margin: 20px 0 10px;
+  font-size: 16px;
+}
+
+.feature p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* AI SECTION */
+
+.ai-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.ai-copy h2 {
+  font-size: clamp(38px, 5vw, 57px);
+  letter-spacing: -3px;
+  line-height: 1.08;
+  margin: 18px 0;
+}
+
+.ai-copy p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.checks {
+  list-style: none;
+  margin: 25px 0;
+  display: grid;
+  gap: 15px;
+}
+
+.checks li {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.checks span {
+  color: var(--accent);
+}
+
+/* CODE WINDOW */
+
+.code-window {
+  background: #0d1014;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 25px 80px #0008;
+}
+
+.code-header {
+  padding: 15px 18px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  color: #9299a5;
+  font: 11px var(--mono);
+}
+
+.code {
+  padding: 25px 20px;
+  overflow-x: auto;
+  font: 12px/2.2 var(--mono);
+  color: #c6ccd5;
+}
+
+.line {
+  color: #505b68;
+  display: inline-block;
+  width: 30px;
+}
+
+.purple { color: #c792ea; }
+.blue { color: #82aaff; }
+.lime { color: #c3e88d; }
+.comment { color: #65717e; }
+
+/* LANGUAGES */
+
+.languages {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 35px;
+}
+
+.language {
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  background: #ffffff05;
+  color: #b8bec8;
+  border-radius: 7px;
+  font: 11px var(--mono);
+}
+
+/* WORKFLOW */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.step {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.step-number {
+  color: var(--accent);
+  font: 12px var(--mono);
+}
+
+.step h3 {
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+.step p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* SHORTCUTS */
+
+.shortcut-table {
+  width: 100%;
+  border-collapse: collapse;
+  max-width: 750px;
+  margin: auto;
+  font-size: 13px;
+}
+
+.shortcut-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.shortcut-table td:first-child {
+  color: var(--accent);
+  font-family: var(--mono);
+  width: 40%;
+}
+
+.shortcut-table td:last-child {
+  color: var(--muted);
+}
+
+/* CTA */
+
+.cta {
+  max-width: 1100px;
+  margin: 30px auto 100px;
+  padding: 75px 20px;
+  text-align: center;
+  border: 1px solid #b8ff6335;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top, #b8ff6319, transparent 65%), #111318;
+}
+
+.cta h2 {
+  font-size: clamp(34px, 5vw, 55px);
+  letter-spacing: -2px;
+  margin: 15px 0;
+}
+
+.cta p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 7%;
+  color: #858b95;
+  font-size: 12px;
+}
+
+.footer-inner {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .navbar { padding: 0 5%; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: #0b0d10;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.open { display: flex; }
+  .menu { display: block; }
+  .nav-actions .secondary { display: none; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .ai-section { grid-template-columns: 1fr; gap: 35px; }
+  .steps { grid-template-columns: 1fr; }
+  section.content { padding: 75px 22px; }
+  .footer-inner { flex-direction: column; }
+}
+
+@media(max-width: 520px) {
+  .hero { padding-top: 85px; }
+  .hero h1 { letter-spacing: -3px; }
+  .hero p { font-size: 14px; }
+  .hero-buttons .btn { width: 100%; }
+  .features { grid-template-columns: 1fr; }
+  .feature { min-height: auto; }
+  .preview { margin-top: 40px; padding: 5px; }
+  .section-heading h2 { letter-spacing: -1.5px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .cta { margin: 10px 15px 70px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+  <a href="#" class="logo">
+    <img src="https://res.cloudinary.com/datfjlguq/image/upload/v1794769333/jsdqyaxm5qso9eggibzz.ico"
+         alt="CodeX">
+    CodeX
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="#features">Features</a>
+    <a href="#ai">CodeX AI</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#shortcuts">Shortcuts</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a class="btn secondary" href="https://github.com/sawwqib/CodeX" target="_blank">GitHub ↗</a>
+    <button class="menu" id="menuBtn">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero">
+
+  <div class="tag"><span></span> YOUR WORKSPACE. YOUR RULES.</div>
+
+  <h1>
+    Code at the speed<br>
+    <span class="gradient">of thought.</span>
+  </h1>
+
+  <p>
+    A modern, lightweight desktop code editor with AI built in.
+    Write, run, preview and improve your code without leaving
+    your workspace.
+  </p>
+
+  <div class="hero-buttons">
+    <a class="btn primary" href="https://github.com/sawwqib/CodeX" target="_blank">
+      Explore on GitHub ↗
+    </a>
+
+    <a class="btn secondary" href="#features">
+      Discover CodeX ↓
+    </a>
+  </div>
+
+  <div class="caption">
+    FREE & OPEN SOURCE · BUILT WITH PYTHON
+  </div>
+
+  <div class="preview">
+    <div class="window-bar">
+      <span class="circle red"></span>
+      <span class="circle yellow"></span>
+      <span class="circle green"></span>
+      <span class="window-name">CodeX — Developer Workspace</span>
+    </div>
+
+    <img
+      src="https://res.cloudinary.com/datfjlguq/image/upload/v1794768958/oxhwthvbkbkjwvftx1cv.png"
+      alt="CodeX desktop editor screenshot">
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="content" id="features">
+
+  <div class="section-heading">
+    <div class="kicker">Everything in one place</div>
+    <h2>A better way to build.</h2>
+    <p>
+      All the essentials of a modern development environment,
+      brought together in one focused desktop application.
+    </p>
+  </div>
+
+  <div class="features">
+
+    <article class="feature">
+      <div class="feature-icon">✳</div>
+      <h3>AI Chat & Agent</h3>
+      <p>
+        Discuss code, debug errors and get project-aware help.
+        Let the agent propose changes across multiple files.
+      </p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">⌘</div>
+      <h3>Rich Code Editor</h3>
+      <p>
+        CodeMirror-powered editing with syntax highlighting,
+        tabs, line numbers and unsaved-change indicators.
+      </p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">◫</div>
+      <h3>Live Web Preview</h3>
+      <p>
+        Preview HTML projects inside CodeX with a local server
+        and automatic hot reload.
+      </p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">›_</div>
+      <h3>Embedded Terminal</h3>
+      <p>
+        Run PowerShell commands, view live output and
+        execute Python scripts directly.
+      </p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">▤</div>
+      <h3>Project Explorer</h3>
+      <p>
+        Browse, create, rename and delete files.
+        Search your entire project with line highlights.
+      </p>
+    </article>
+
+    <article class="feature">
+      <div class="feature-icon">⌨</div>
+      <h3>Keyboard Shortcuts</h3>
+      <p>
+        Save, search, run scripts, toggle preview and
+        interact with AI using familiar shortcuts.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- AI -->
+
+<section class="content" id="ai">
+
+  <div class="ai-section">
+
+    <div class="ai-copy">
+      <div class="kicker">Your coding partner</div>
+
+      <h2>
+        Less searching.<br>
+        <span class="gradient">More shipping.</span>
+      </h2>
+
+      <p>
+        CodeX AI lives right inside your editor.
+        Get help with the code you're working on,
+        understand errors and make changes without
+        breaking your workflow.
+      </p>
+
+      <ul class="checks">
+        <li><span>✓</span> Chat mode for explanations and debugging</li>
+        <li><span>✓</span> Agent mode for multi-file edits</li>
+        <li><span>✓</span> Review changes before applying them</li>
+        <li><span>✓</span> Project-aware AI context</li>
+      </ul>
+
+      <a class="btn secondary"
+         href="https://github.com/sawwqib/CodeX" target="_blank">
+        Explore source code ↗
+      </a>
+    </div>
+
+    <div class="code-window">
+      <div class="code-header">
+        <span>main.py</span>
+        <span>PYTHON</span>
+      </div>
+
+      <div class="code">
+        <div><span class="line">1</span><span class="purple">def</span> <span class="blue">build_something_great</span>():</div>
+        <div><span class="line">2</span>&nbsp;&nbsp;&nbsp;&nbsp;idea = <span class="lime">"your next big thing"</span></div>
+        <div><span class="line">3</span>&nbsp;&nbsp;&nbsp;&nbsp;workspace = <span class="lime">"CodeX"</span></div>
+        <div><span class="line">4</span></div>
+        <div><span class="line">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="purple">return</span> create(idea, workspace)</div>
+        <div><span class="line">6</span></div>
+        <div><span class="line">7</span><span class="comment"># Think it. Build it. Ship it.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+
+<section class="content">
+
+  <div class="section-heading">
+    <div class="kicker">Made for your stack</div>
+    <h2>One editor. 20+ languages.</h2>
+    <p>
+      Work across the languages you use every day.
+      CodeX supports syntax highlighting for 20+ languages.
+    </p>
+
+    <div class="languages">
+      <span class="language">Python</span>
+      <span class="language">JavaScript</span>
+      <span class="language">TypeScript</span>
+      <span class="language">HTML</span>
+      <span class="language">CSS</span>
+      <span class="language">Rust</span>
+      <span class="language">Go</span>
+      <span class="language">C / C++</span>
+      <span class="language">Java</span>
+      <span class="language">PHP</span>
+      <span class="language">SQL</span>
+      <span class="language">Markdown</span>
+      <span class="language">YAML</span>
+      <span class="language">TOML</span>
+      <span class="language">+ more</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- WORKFLOW -->
+
+<section class="content" id="workflow">
+
+  <div class="section-heading">
+    <div class="kicker">Simple workflow</div>
+    <h2>Open. Create. Build.</h2>
+    <p>
+      Go from a fresh project to a working application
+      with fewer context switches.
+    </p>
+  </div>
+
+  <div class="steps">
+
+    <article class="step">
+      <div class="step-number">01 / OPEN</div>
+      <h3>Open your project</h3>
+      <p>
+        Load a folder and navigate your files
+        using the built-in project explorer.
+      </p>
+    </article>
+
+    <article class="step">
+      <div class="step-number">02 / CREATE</div>
+      <h3>Build with AI</h3>
+      <p>
+        Write code, ask CodeX AI for help
+        or review proposed agent changes.
+      </p>
+    </article>
+
+    <article class="step">
+      <div class="step-number">03 / RUN</div>
+      <h3>Preview and execute</h3>
+      <p>
+        Run Python scripts or preview your
+        web projects inside the workspace.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- SHORTCUTS -->
+
+<section class="content" id="shortcuts">
+
+  <div class="section-heading">
+    <div class="kicker">Work faster</div>
+    <h2>Keyboard shortcuts.</h2>
+    <p>Less clicking. More coding.</p>
+  </div>
+
+  <table class="shortcut-table">
+    <tr><td>Ctrl + S</td><td>Save current file</td></tr>
+    <tr><td>Ctrl + O</td><td>Open file dialog</td></tr>
+    <tr><td>Ctrl + N</td><td>Create new file</td></tr>
+    <tr><td>Ctrl + F</td><td>Find / Search project files</td></tr>
+    <tr><td>F6</td><td>Toggle live HTML preview</td></tr>
+    <tr><td>Ctrl + F5</td><td>Save and run Python script</td></tr>
+    <tr><td>Ctrl + Enter</td><td>Submit AI prompt</td></tr>
+    <tr><td>Esc</td><td>Dismiss Agent review modal</td></tr>
+  </table>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="kicker">Ready when you are</div>
+
+  <h2>
+    Your next project<br>
+    <span class="gradient">starts here.</span>
+  </h2>
+
+  <p>
+    Open source. Free to use. Built for developers.
+  </p>
+
+  <a class="btn primary"
+     href="https://github.com/sawwqib/CodeX" target="_blank">
+    Get CodeX on GitHub ↗
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-inner">
+
+    <a href="#" class="logo">
+      <img src="https://res.cloudinary.com/datfjlguq/image/upload/v1794769333/jsdqyaxm5qso9eggibzz.ico" alt="CodeX">
+      CodeX
+    </a>
+
+    <span>Made with ♥ by Saqib</span>
+
+    <div class="footer-links">
+      <a href="https://github.com/sawwqib/CodeX" target="_blank">GitHub</a>
+      <a href="https://github.com/sawwqib/CodeX/blob/main/README.md" target="_blank">Documentation</a>
+      <a href="https://github.com/sawwqib/CodeX/blob/main/LICENCE" target="_blank">MIT License</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+</script>
+
+</body>
+</html>
